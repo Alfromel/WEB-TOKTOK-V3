@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOKTOK · Recargas al Mejor Precio</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tok: {
+              primary: "#10b981",
+              dark: "#0b1221",
+              light: "#14e2a4",
+              accent: "#22c55e"
+            }
+          },
+          dropShadow: {
+            glow: "0 0 25px rgba(20,226,164,.55)",
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top right, rgba(20,226,164,.15), transparent 50%),
+                  radial-gradient(circle at bottom left, rgba(59,130,246,.15), transparent 50%),
+                  #0b1221;
+      color: white;
+      overflow-x: hidden;
+    }
+    .float { animation: float 5s ease-in-out infinite; }
+    @keyframes float {
+      0% { transform: translateY(0px) }
+      50% { transform: translateY(-10px) }
+      100% { transform: translateY(0px) }
+    }
+    .glow-hover:hover {
+      box-shadow: 0 0 25px rgba(20,226,164,.7), 0 0 50px rgba(59,130,246,.4);
+      transform: translateY(-3px) scale(1.05);
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .promo-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: linear-gradient(45deg, #f59e0b, #ef4444);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .operator-tab {
+      cursor: pointer;
+      padding: 12px 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .operator-tab.active {
+      background: rgba(20, 226, 164, 0.15);
+      box-shadow: 0 0 15px rgba(20, 226, 164, 0.3);
+    }
+  </style>
+</head>
+<body class="selection:bg-tok-light/30 selection:text-white">
+
+  <!-- Particles Background -->
+  <div id="particles-js"></div>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-black/20 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-tok-primary to-tok-light drop-shadow-glow animate-pulse"></div>
+        <span class="text-xl font-extrabold tracking-wide">TOKTOK</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="#servicios" class="hover:text-tok-light transition">Servicios</a>
+        <a href="#promociones" class="hover:text-tok-light transition">Promociones</a>
+        <a href="#testimonios" class="hover:text-tok-light transition">Testimonios</a>
+        <a href="#proceso" class="hover:text-tok-light transition">¿Cómo funciona?</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-7xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
+    <div class="animate-fade-in">
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-glow">
+        Recargas rápidas y seguras con <span class="text-tok-light">TOKTOK</span> ⚡
+      </h1>
+      <p class="mt-4 text-white/80 md:text-lg">
+        La mejor forma de recargar tu línea Tigo, Entel, Viva y juegos como Free Fire y Mobile Legends.
+      </p>
+
+      <!-- BOTONES -->
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="TokTok.apk" download
+           class="glow-hover rounded-xl px-6 py-3 bg-gradient-to-r from-tok-primary to-tok-light text-black font-bold shadow-lg transition transform">
+          📥 Descargar Aplicación
+        </a>
+        <a href="#registro"
+           class="rounded-xl px-6 py-3 border border-white/30 hover:border-tok-light/70 hover:text-tok-light transition font-semibold backdrop-blur">
+          📱 Crear Cuenta
+        </a>
+      </div>
+    </div>
+
+    <!-- Mockup animado -->
+    <div class="float">
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6 shadow-xl max-w-sm mx-auto backdrop-blur-lg">
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-white/70">TOKTOK App</span>
+            <span class="text-xs bg-white/10 px-2 py-1 rounded-full">GC</span>
+          </div>
+          <div class="text-3xl font-extrabold mt-4 text-tok-light">Recarga en 2 clics ⚡</div>
+          <p class="mt-3 text-sm text-white/70">Disponible para Android</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Nuestros Servicios</h2>
+      <p class="text-white/70 mt-2">Recargas móviles y de juegos al instante.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg text-center transition">
+        <h3 class="font-bold text-lg">Tigo</h3>
+        <p class="text-white/70 mt-2 text-sm">Recarga saldo y paquetes.</p>
+      </div>
+      <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg text-center transition">
+        <h3 class="font-bold text-lg">Entel</h3>
+        <p class="text-white/70 mt-2 text-sm">Recarga inmediata.</p>
+      </div>
+      <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg text-center transition">
+        <h3 class="font-bold text-lg">Viva</h3>
+        <p class="text-white/70 mt-2 text-sm">Recarga de combos y saldo.</p>
+      </div>
+      <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg text-center transition">
+        <h3 class="font-bold text-lg">Free Fire / MLBB</h3>
+        <p class="text-white/70 mt-2 text-sm">Carga de diamantes segura.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOCIONES -->
+  <section id="promociones" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Promociones Exclusivas</h2>
+      <p class="text-white/70 mt-2">Aprovecha nuestras ofertas especiales por tiempo limitado.</p>
+    </div>
+
+    <!-- Selector de Operador -->
+    <div class="flex justify-center mb-10">
+      <div class="bg-white/5 border border-white/10 rounded-xl p-1 flex">
+        <div class="operator-tab active" data-operator="tigo">Tigo</div>
+        <div class="operator-tab" data-operator="entel">Entel</div>
+        <div class="operator-tab" data-operator="viva">Viva</div>
+      </div>
+    </div>
+
+    <!-- Promociones Tigo -->
+    <div id="tigo-promos" class="promo-section">
+      <h3 class="text-2xl font-bold text-center mb-8 text-tok-light">Promociones Tigo</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Promoción 1 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Tigo - Doble Saldo</h3>
+          <p class="text-white/80 mt-2">¡Paga 11 Bs y recibe 20 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">11 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">20 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Válido hasta agotar existencias</p>
+        </div>
+        
+        <!-- Promoción 2 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Tigo - Promo Especial</h3>
+          <p class="text-white/80 mt-2">¡Paga 24 Bs y recibe 40 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">24 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">40 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Promoción limitada</p>
+        </div>
+        
+        <!-- Promoción 3 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Tigo - Mega Promo</h3>
+          <p class="text-white/80 mt-2">¡Paga 36 Bs y recibe 60 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">36 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">60 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Oferta especial</p>
+        </div>
+        
+        <!-- Promoción 4 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Tigo - Super Promo</h3>
+          <p class="text-white/80 mt-2">¡Paga 48 Bs y recibe 80 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">48 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">80 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Promoción por tiempo limitado</p>
+        </div>
+        
+        <!-- Promoción 5 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Tigo - Ultra Promo</h3>
+          <p class="text-white/80 mt-2">¡Paga 60 Bs y recibe 100 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">60 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">100 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Mejor oferta</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promociones Entel -->
+    <div id="entel-promos" class="promo-section hidden">
+      <h3 class="text-2xl font-bold text-center mb-8 text-tok-light">Promociones Entel</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Promoción 1 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Entel - Doble Saldo</h3>
+          <p class="text-white/80 mt-2">¡Paga 11 Bs y recibe 20 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">11 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">20 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Válido hasta agotar existencias</p>
+        </div>
+        
+        <!-- Promoción 2 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Entel - Promo Especial</h3>
+          <p class="text-white/80 mt-2">¡Paga 24 Bs y recibe 40 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">24 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">40 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Promoción limitada</p>
+        </div>
+        
+        <!-- Promoción 3 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Entel - Mega Promo</h3>
+          <p class="text-white/80 mt-2">¡Paga 36 Bs y recibe 60 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">36 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">60 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Oferta especial</p>
+        </div>
+        
+        <!-- Promoción 4 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Entel - Super Promo</h3>
+          <p class="text-white/80 mt-2">¡Paga 48 Bs y recibe 80 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">48 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">80 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Promoción por tiempo limitado</p>
+        </div>
+        
+        <!-- Promoción 5 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">OFERTA</div>
+          <h3 class="font-bold text-lg text-tok-light">Entel - Ultra Promo</h3>
+          <p class="text-white/80 mt-2">¡Paga 60 Bs y recibe 100 Bs de crédito!</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">60 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">100 Bs</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Mejor oferta</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promociones Viva -->
+    <div id="viva-promos" class="promo-section hidden">
+      <h3 class="text-2xl font-bold text-center mb-8 text-tok-light">Promociones Viva</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Promoción 1 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">NUEVO</div>
+          <h3 class="font-bold text-lg text-tok-light">Viva - Promo 11 Bs</h3>
+          <p class="text-white/80 mt-2">10 Bs de crédito + 1400 MB</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">11 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">10 Bs + 1400 MB</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Válido por 7 días</p>
+        </div>
+        
+        <!-- Promoción 2 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">NUEVO</div>
+          <h3 class="font-bold text-lg text-tok-light">Viva - Promo 11.01 Bs</h3>
+          <p class="text-white/80 mt-2">10 Bs de crédito + Internet Ilimitado 24H</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">11.01 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">10 Bs + Internet 24H</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Válido por 24 horas</p>
+        </div>
+        
+        <!-- Promoción 3 -->
+        <div class="glow-hover bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg relative transition">
+          <div class="promo-badge">NUEVO</div>
+          <h3 class="font-bold text-lg text-tok-light">Viva - Promo 11.02 Bs</h3>
+          <p class="text-white/80 mt-2">10 Bs de crédito + 640 Segundos</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Paga</span>
+              <span class="block font-bold">11.02 Bs</span>
+            </div>
+            <div class="bg-tok-primary/20 rounded-lg p-2 text-center">
+              <span class="block text-xs text-white/70">Recibe</span>
+              <span class="block font-bold text-tok-light">10 Bs + 640 Seg</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-3">Válido por 5 días</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SISTEMA DE SALDO -->
+  <section class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Sistema de Saldo TOKTOK</h2>
+      <p class="text-white/70 mt-2">Recarga saldo en tu cuenta y realiza recargas cuando quieras</p>
+    </div>
+
+    <div class="bg-gradient-to-r from-tok-primary/10 to-tok-light/10 border border-tok-light/20 rounded-2xl p-8 max-w-3xl mx-auto">
+      <div class="flex items-start gap-6">
+        <div class="bg-tok-dark p-4 rounded-xl border border-tok-light/30">
+          <span class="text-4xl">💳</span>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold">Recarga tu saldo TOKTOK</h3>
+          <p class="text-white/80 mt-2">Desde nuestra aplicación puedes recargar saldo en tu cuenta TOKTOK usando:</p>
+          <ul class="mt-3 text-white/80 space-y-2">
+            <li class="flex items-center gap-2">• Tarjetas de débito/crédito</li>
+            <li class="flex items-center gap-2">• Transferencias bancarias</li>
+            <li class="flex items-center gap-2">• QR de pago</li>
+            <li class="flex items-center gap-2">• Pagos móviles</li>
+          </ul>
+          <p class="mt-4 text-tok-light font-semibold">¡Luego usa tu saldo TOKTOK para hacer recargas a cualquier número o juego!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRO -->
+  <section id="registro" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Regístrate en TOKTOK</h2>
+      <p class="text-white/70 mt-2">Crea tu cuenta en simples pasos y comienza a recargar</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-tok-primary/20 flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl">📱</span>
+        </div>
+        <h3 class="font-bold text-lg">1. Tu número de teléfono</h3>
+        <p class="text-white/70 mt-2 text-sm">Ingresa tu número celular</p>
+      </div>
+      
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-tok-primary/20 flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl">📧</span>
+        </div>
+        <h3 class="font-bold text-lg">2. Tu correo electrónico</h3>
+        <p class="text-white/70 mt-2 text-sm">Proporciona un correo válido para verificación</p>
+      </div>
+      
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-tok-primary/20 flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl">🔒</span>
+        </div>
+        <h3 class="font-bold text-lg">3. Contraseña segura</h3>
+        <p class="text-white/70 mt-2 text-sm">Crea una contraseña segura para proteger tu cuenta</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="toktok.apk" download class="inline-block glow-hover rounded-xl px-6 py-3 bg-gradient-to-r from-tok-primary to-tok-light text-black font-bold shadow-lg transition transform">
+        📥 Descargar App y Registrarse
+      </a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Lo que dicen nuestros clientes</h2>
+      <p class="text-white/70 mt-2">Miles de usuarios confían en TOKTOK cada día.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-r from-tok-primary to-tok-light flex items-center justify-center">J</div>
+          <div>
+            <h4 class="font-bold">Juan Pérez</h4>
+            <div class="flex text-yellow-300">
+              ★ ★ ★ ★ ★
+            </div>
+          </div>
+        </div>
+        <p class="text-white/80">"Las recargas son instantáneas y los precios son los mejores que he encontrado. ¡Totalmente recomendado!"</p>
+      </div>
+      
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-r from-tok-primary to-tok-light flex items-center justify-center">M</div>
+          <div>
+            <h4 class="font-bold">María García</h4>
+            <div class="flex text-yellow-300">
+              ★ ★ ★ ★ ★
+            </div>
+          </div>
+        </div>
+        <p class="text-white/80">"La aplicación es super fácil de usar. En menos de 1 minuto ya tengo mis diamantes en Free Fire."</p>
+      </div>
+      
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-r from-tok-primary to-tok-light flex items-center justify-center">C</div>
+          <div>
+            <h4 class="font-bold">Carlos López</h4>
+            <div class="flex text-yellow-300">
+              ★ ★ ★ ★ ★
+            </div>
+          </div>
+        </div>
+        <p class="text-white/80">"Nunca he tenido problemas con mis recargas. El soporte responde rápido si tienes alguna duda."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-extrabold">¿Cómo funciona?</h2>
+      <p class="text-white/70 mt-2">Recargar en TOKTOK es rápido y sencillo.</p>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center relative">
+        <div class="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-tok-primary flex items-center justify-center font-bold">1</div>
+        <h3 class="font-bold text-lg mb-2">Descarga la app</h3>
+        <p class="text-white/70 text-sm">Instala TOKTOK desde nuestro enlace oficial.</p>
+      </div>
+      
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center relative">
+        <div class="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-tok-primary flex items-center justify-center font-bold">2</div>
+        <h3 class="font-bold text-lg mb-2">Regístrate</h3>
+        <p class="text-white/70 text-sm">Crea tu cuenta con tu número, correo y contraseña.</p>
+      </div>
+      
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center relative">
+        <div class="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-tok-primary flex items-center justify-center font-bold">3</div>
+        <h3 class="font-bold text-lg mb-2">Recarga saldo</h3>
+        <p class="text-white/70 text-sm">Agrega saldo a tu cuenta TOKTOK.</p>
+      </div>
+      
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center relative">
+        <div class="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-tok-primary flex items-center justify-center font-bold">4</div>
+        <h3 class="font-bold text-lg mb-2">¡Recarga!</h3>
+        <p class="text-white/70 text-sm">Realiza recargas a cualquier número o juego.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOPORTE -->
+  <section class="max-w-7xl mx-auto px-4 py-20">
+    <div class="bg-gradient-to-r from-tok-primary/20 to-tok-light/20 border border-tok-light/30 rounded-2xl p-8 text-center">
+      <h2 class="text-2xl md:text-3xl font-extrabold">¿Necesitas ayuda?</h2>
+      <p class="text-white/80 mt-2 mb-4">Nuestro equipo de soporte está disponible 24/7 para asistirte</p>
+      <a href="https://wa.me/+59173246446" target="_blank" class="inline-block glow-hover rounded-xl px-6 py-3 bg-gradient-to-r from-tok-primary to-tok-light text-black font-bold shadow-lg transition transform">
+        💬 Contactar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10 text-center">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+        <a href="#" class="flex items-center gap-2 mb-4 md:mb-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-tok-primary to-tok-light drop-shadow-glow"></div>
+          <span class="text-xl font-extrabold tracking-wide">TOKTOK</span>
+        </a>
+        
+      </div>
+      
+      <p class="text-white/60 text-sm">© 2025 TOKTOK X GC · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Configuración de partículas -->
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 60 },
+        "color": { "value": ["#14e2a4", "#3b82f6", "#22c55e"] },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.3, "random": true },
+        "size": { "value": 3, "random": true },
+        "line_linked": { "enable": true, "distance": 150, "color": "#14e2a4", "opacity": 0.25, "width": 1 },
+        "move": { "enable": true, "speed": 1.2 }
+      },
+      "interactivity": {
+        "events": { "onhover": { "enable": true, "mode": "repulse" } }
+      },
+      "retina_detect": true
+    });
+
+    // Funcionalidad para cambiar entre operadores
+    document.querySelectorAll('.operator-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        // Remover clase active de todos los tabs
+        document.querySelectorAll('.operator-tab').forEach(t => {
+          t.classList.remove('active');
+        });
+        
+        // Agregar clase active al tab clickeado
+        this.classList.add('active');
+        
+        // Ocultar todas las secciones de promoción
+        document.querySelectorAll('.promo-section').forEach(section => {
+          section.classList.add('hidden');
+        });
+        
+        // Mostrar la sección correspondiente
+        const operator = this.getAttribute('data-operator');
+        document.getElementById(`${operator}-promos`).classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
